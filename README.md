@@ -7,7 +7,19 @@ An OpenWrt package that adds the [JitterEntropy RNG](https://github.com/smueller
 ## Compatibility
 
 - **OpenWrt 25.12** (tested on 25.12.6) — the package uses the new `apk` package format (APK v3) produced by the OpenWrt 25.12 build system.
-- **x86_64** architecture — the packaged `jitterentropy-rngd` binary is built for x86_64 with the official OpenWrt 25.12.6 SDK.
+- Architectures built with the official OpenWrt 25.12.6 SDK: **x86_64** (tested on hardware), **aarch64_cortex-a53** (MediaTek Filogic/MT798x), **arm_cortex-a15_neon-vfpv4** (32-bit ARM, armsr/armv7), **mipsel_24kc** (32-bit MIPS little-endian, ramips/mt7621). The non-x86_64 packages are built but not tested on hardware.
+- The Makefile is architecture-neutral: the package builds for any OpenWrt target with the corresponding SDK.
+
+### Prebuilt packages
+
+Download the matching `.apk` from the [v1.3.2-r1 release](https://github.com/bardimnik/openwrt-jitterentropy/releases/tag/v1.3.2-r1). SHA256:
+
+```
+03da974cd33304559c4bea5202bcf25b0dcd5bd65257be262d3ec2c105ffbcd1  jitterentropy-1.3.2-r1-aarch64_cortex-a53.apk
+65dc8eec7333621fdfce3276e672d687892b3dab6757579b6d642dda580618de  jitterentropy-1.3.2-r1-arm_cortex-a15_neon-vfpv4.apk
+0a449ab562925d1d3670f12c96a316ef0216b85772699dd64f96624727335ec3  jitterentropy-1.3.2-r1-mipsel_24kc.apk
+81b57ad75faf81782d8d673d6a11fc3bb2db520ed257c0af1ea49879159aba97  jitterentropy-1.3.2-r1-x86_64.apk
+```
 
 ### Portability
 

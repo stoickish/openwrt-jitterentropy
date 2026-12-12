@@ -7,7 +7,19 @@
 ## Совместимость
 
 - **OpenWrt 25.12** (проверено на 25.12.6) — пакет использует новый формат пакетов `apk` (APK v3), производимый системой сборки OpenWrt 25.12.
-- Архитектура **x86_64** — бинарный файл `jitterentropy-rngd` собран для x86_64 официальным SDK OpenWrt 25.12.6.
+- Архитектуры, собранные официальным SDK OpenWrt 25.12.6: **x86_64** (проверено на железе), **aarch64_cortex-a53** (MediaTek Filogic/MT798x), **arm_cortex-a15_neon-vfpv4** (32-bit ARM, armsr/armv7), **mipsel_24kc** (32-bit MIPS little-endian, ramips/mt7621). Пакеты не-x86_64 собраны, но не проверены на железе.
+- Makefile архитектурно нейтрален: пакет собирается для любого target OpenWrt соответствующим SDK.
+
+### Готовые пакеты
+
+Скачайте подходящий `.apk` из [релиза v1.3.2-r1](https://github.com/bardimnik/openwrt-jitterentropy/releases/tag/v1.3.2-r1). SHA256:
+
+```
+03da974cd33304559c4bea5202bcf25b0dcd5bd65257be262d3ec2c105ffbcd1  jitterentropy-1.3.2-r1-aarch64_cortex-a53.apk
+65dc8eec7333621fdfce3276e672d687892b3dab6757579b6d642dda580618de  jitterentropy-1.3.2-r1-arm_cortex-a15_neon-vfpv4.apk
+0a449ab562925d1d3670f12c96a316ef0216b85772699dd64f96624727335ec3  jitterentropy-1.3.2-r1-mipsel_24kc.apk
+81b57ad75faf81782d8d673d6a11fc3bb2db520ed257c0af1ea49879159aba97  jitterentropy-1.3.2-r1-x86_64.apk
+```
 
 ### Переносимость
 
