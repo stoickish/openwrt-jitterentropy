@@ -55,7 +55,9 @@ Jitter RNG не сможет предоставлять энтропию на э
 - `jitterentropy-rngd` не выполняет запись в какие-либо объекты файловой системы. Поэтому его можно запускать в файловой системе, смонтированной только для чтения.
 - Порождаемый `jitterentropy-rngd` поток случайных битов считается обладающей полной энтропией.
 - Пакет поставляет gzip-сжатые man-страницы: английскую в `/usr/share/man/man1/jitterentropy-rngd.1.gz` и русскую в `/usr/share/man/ru/man1/jitterentropy-rngd.1.gz`.
-- Для просмотра man-страниц требуется `mandoc` (доступен в репозиториях OpenWrt 25.12). `mandoc` читает страницы по пути, например: `mandoc /usr/share/man/man1/jitterentropy-rngd.1.gz`.
+- Для просмотра man-страниц требуется `mandoc` (доступен в репозиториях OpenWrt 25.12; устанавливается автоматически как зависимость пакета). `mandoc` читает страницы по пути, например:
+  - `mandoc /usr/share/man/man1/jitterentropy-rngd.1.gz`
+  - `mandoc /usr/share/man/ru/man1/jitterentropy-rngd.1.gz`
 - Init-скрипт запускает демон с флагами `-v -s --exit-on-error`; при ошибке procd перезапускает его.
 
 ## Установка
