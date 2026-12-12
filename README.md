@@ -9,6 +9,21 @@ An OpenWrt package that adds the [JitterEntropy RNG](https://github.com/smueller
 - **OpenWrt 25.12** (tested on 25.12.6) — the package uses the new `apk` package format (APK v3) produced by the OpenWrt 25.12 build system.
 - **x86_64** architecture — the packaged `jitterentropy-rngd` binary is built for x86_64 with the official OpenWrt 25.12.6 SDK.
 
+### Portability
+
+The package itself is architecture-neutral: the Makefile contains no
+architecture-specific code, and `jitterentropy-rngd` is plain C that
+relies only on `clock_gettime()` for its entropy source. It can be
+built for any OpenWrt target (arm, aarch64, mips, x86, ...) using the
+corresponding SDK.
+
+Entropy quality, however, depends on the CPU and its timing behavior:
+on some CPUs (notably in virtualized environments, or where the
+instruction-timing jitter is too small or deterministic) the Jitter RNG
+health tests may fail. On such platforms increase the oversampling rate
+with the `-o` option; if health tests keep failing, the Jitter RNG
+cannot provide entropy on that hardware at all.
+
 ## Описание / Description
 
 The `jitterentropy-rngd` application provides a source of good entropy by collecting CPU execution time jitter. The collected entropy is injected into the Linux kernel `/dev/random` device using the `RNDADDENTROPY` ioctl described in `random(4)`.
