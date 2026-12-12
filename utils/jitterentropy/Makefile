@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=jitterentropy
-PKG_VERSION:=1.2.8
-PKG_RELEASE:=11
+PKG_VERSION:=1.3.2
+PKG_RELEASE:=1
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/jitterentropy-rngd-$(PKG_VERSION)
 PKG_SOURCE:=v$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://github.com/smuellerDD/jitterentropy-rngd/archive/refs/tags/
-PKG_HASH:=444a3bd70fef165b6cc56bdd977a0774749431331545ba169a7f242d96d52a79
+PKG_HASH:=f04f62899adfc0fbde02ba05430e748803374f70a7572f1a6191b7cd6b4d68a5
 PKG_LICENSE:=GPL-2.0-only BSD-3-Clause
 
 # These flags are simply replicated from the defaults here https://github.com/smuellerDD/jitterentropy-rngd/blob/master/Makefile
@@ -22,6 +22,7 @@ define Package/jitterentropy
   TITLE:=CPU Jitter Random Number Generator
   URL:=https://github.com/smuellerDD/jitterentropy-rngd
   MAINTAINER:=https://github.com/stoickish
+  DEPENDS:=+mandoc
 endef
 
 define Package/jitterentropy/description
@@ -34,6 +35,10 @@ define Package/jitterentropy/install
 		$(INSTALL_BIN) ./files/jitterentropy.init $(1)/etc/init.d/jitterentropy
 		$(INSTALL_DIR) $(1)/usr/sbin
 		$(INSTALL_BIN) $(PKG_BUILD_DIR)/jitterentropy-rngd $(1)/usr/sbin/
+		$(INSTALL_DIR) $(1)/usr/share/man/man1
+		gzip -9 -c ./files/jitterentropy-rngd.1 > $(1)/usr/share/man/man1/jitterentropy-rngd.1.gz
+		$(INSTALL_DIR) $(1)/usr/share/man/ru/man1
+		gzip -9 -c ./files/jitterentropy-rngd.1.ru > $(1)/usr/share/man/ru/man1/jitterentropy-rngd.1.gz
 endef
 
 $(eval $(call BuildPackage,jitterentropy))
