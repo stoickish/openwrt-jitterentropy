@@ -1,5 +1,7 @@
 # openwrt-jitterentropy
 
+[Русский](README.ru.md)
+
 An OpenWrt package that adds the [JitterEntropy RNG](https://github.com/smuellerDD/jitterentropy-rngd) to an OpenWrt installation.
 
 ## Описание / Description
